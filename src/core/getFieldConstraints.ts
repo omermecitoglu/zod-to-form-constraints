@@ -7,7 +7,15 @@ import { determineMinLength } from "./determineMinLength";
 import { determineRequired } from "./determineRequired";
 import type { $ZodType } from "zod/v4/core";
 
-export function getFieldConstraints(schema: $ZodType): ComponentProps<"input"> {
+export function getFieldConstraints(schema: $ZodType): Pick<
+  ComponentProps<"input">,
+  "type" |
+  "required" |
+  "minLength" |
+  "maxLength" |
+  "min" |
+  "max"
+> {
   return {
     type: determineInputType(schema),
     required: determineRequired(schema),
