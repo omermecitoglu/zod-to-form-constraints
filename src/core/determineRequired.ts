@@ -10,5 +10,8 @@ export function determineRequired(schema: $ZodType): ComponentProps<"input">["re
     }
     return false;
   }
+  if (schemaType === "boolean") {
+    return false;
+  }
   return !isOptional;
 }

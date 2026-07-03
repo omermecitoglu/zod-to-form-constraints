@@ -14,4 +14,8 @@ describe("determineRequired", () => {
     expect(determineRequired(z.number())).toBe(true);
     expect(determineRequired(z.number().optional())).toBe(false);
   });
+
+  it("should never make it required if output is boolean", () => {
+    expect(determineRequired(z.boolean())).toBe(false);
+  });
 });
