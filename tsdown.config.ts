@@ -1,4 +1,4 @@
-import { defineConfig } from "tsup";
+import { defineConfig } from "tsdown";
 
 export default defineConfig({
   outDir: "dist",
@@ -7,10 +7,5 @@ export default defineConfig({
   ],
   format: ["cjs", "esm"],
   dts: true,
-  splitting: false,
   clean: true,
-  external: [
-  ],
-  esbuildPlugins: [
-  ],
 });
