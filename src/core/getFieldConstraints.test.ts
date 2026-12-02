@@ -20,4 +20,13 @@ describe("getFieldConstraints", () => {
       required: true,
     });
   });
+
+  it("treats an exact string length as both minLength and maxLength", () => {
+    expect(getFieldConstraints(z.string().length(6))).toEqual({
+      type: "text",
+      minLength: 6,
+      maxLength: 6,
+      required: true,
+    });
+  });
 });

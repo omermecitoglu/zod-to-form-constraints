@@ -68,4 +68,14 @@ describe("deconstructureZodType", () => {
       max: 2147483647,
     });
   });
+
+  it("should treat an exact length as both minimum and maximum", () => {
+    expect(deconstructureZodType(z.string().length(6))).toEqual({
+      type: "string",
+      isOptional: false,
+      isNullable: false,
+      min: 6,
+      max: 6,
+    });
+  });
 });

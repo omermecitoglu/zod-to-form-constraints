@@ -1,4 +1,4 @@
-import type { $ZodCheckGreaterThanDef, $ZodCheckLessThanDef, $ZodCheckMaxLengthDef, $ZodCheckMinLengthDef, $ZodType } from "zod/v4/core";
+import type { $ZodCheckGreaterThanDef, $ZodCheckLengthEqualsDef, $ZodCheckLessThanDef, $ZodCheckMaxLengthDef, $ZodCheckMinLengthDef, $ZodType } from "zod/v4/core";
 
 type ZodSchemaInformation = {
   type: string,
@@ -21,6 +21,12 @@ export function deconstructureZodType(schema: $ZodType, info?: Omit<ZodSchemaInf
       case "max_length": {
         const { maximum } = _check._zod.def as $ZodCheckMaxLengthDef;
         max = maximum;
+        break;
+      }
+      case "length_equals": {
+        const { length } = _check._zod.def as $ZodCheckLengthEqualsDef;
+        min = length;
+        max = length;
         break;
       }
       case "greater_than": {
