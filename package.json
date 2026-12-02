@@ -57,15 +57,15 @@
     "zod": "^4"
   },
   "devDependencies": {
-    "@omer-x/eslint-config": "^2.3.2",
-    "@types/node": "^26.1.0",
-    "@types/react": "^19.2.17",
-    "@vitest/coverage-v8": "^4.1.9",
-    "eslint": "^9.39.2",
-    "react": "^19.2.7",
-    "semantic-release": "^25.0.5",
+    "@omer-x/eslint-config": "^2.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "react": "^19.3.1",
+    "semantic-release": "^26.0.1",
     "tsup": "^8.5.1",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.9"
+    "vitest": "^5.1.2"
   }
 }
