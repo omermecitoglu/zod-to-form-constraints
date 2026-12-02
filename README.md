@@ -14,10 +14,87 @@ Generate React form element props from Zod schemas, mapping validation rules int
 
 ## Installation
 
-To install this package
-
 ```sh
-npm install @omer-x/zod-to-form-constraints
+npm install @omer-x/zod-to-form-constraints zod
+```
+
+`zod` v4 is a peer dependency.
+
+## Usage
+
+### `getFieldConstraints(schema)`
+
+Reads a Zod schema and returns the matching native `<input>` attributes (`type`, `required`, `minLength`, `maxLength`, `min`, `max`), so the browser can validate the field before your Zod schema runs.
+
+```tsx
+import { getFieldConstraints } from "@omer-x/zod-to-form-constraints";
+import { z } from "zod";
+
+const schema = z.object({
+  username: z.string().min(3).max(20),
+  email: z.email().min(1),
+  age: z.number().min(18).max(120),
+});
+
+export function SignUpForm() {
+  return (
+    <form>
+      <input name="username" {...getFieldConstraints(schema.shape.username)} />
+      <input name="email" {...getFieldConstraints(schema.shape.email)} />
+      <input name="age" {...getFieldConstraints(schema.shape.age)} />
+    </form>
+  );
+}
+```
+
+```ts
+getFieldConstraints(z.string().min(3).max(10));
+// { type: "text", required: true, minLength: 3, maxLength: 10 }
+
+getFieldConstraints(z.number().min(0).max(100));
+// { type: "number", required: true, min: 0, max: 100 }
+```
+
+#### Mapping rules
+
+| Zod schema | Generated attributes |
+|---|---|
+| `z.string()` | `type="text"` |
+| `z.email()` | `type="email"` |
+| `z.url()` | `type="url"` |
+| `z.number()` | `type="number"` |
+| `.min(n)` / `.max(n)` on a string | `minLength` / `maxLength` |
+| `.min(n)` / `.max(n)` on a number | `min` / `max` |
+| `.optional()` | makes the field not required |
+
+`required` is decided as follows:
+
+- **Strings** are required only when they have a minimum length greater than `0` (an empty input submits `""`, which a plain `z.string()` accepts).
+- **Booleans** are never required (an unchecked checkbox means `false`, not a missing value).
+- **Other types** are required unless wrapped in `.optional()`.
+
+### `getErrorMessagePayload(schema, key)`
+
+Returns the value to interpolate into a validation message for a given [`ValidityState`](https://developer.mozilla.org/docs/Web/API/ValidityState) key, or `null` when there is none:
+
+| `ValidityState` key | Payload |
+|---|---|
+| `tooShort`, `rangeUnderflow` | the schema's minimum |
+| `tooLong`, `rangeOverflow` | the schema's maximum |
+| anything else | `null` |
+
+```ts
+import { getErrorMessagePayload } from "@omer-x/zod-to-form-constraints";
+
+const usernameSchema = z.string().min(3).max(20);
+
+function handleInvalid(event: React.InvalidEvent<HTMLInputElement>) {
+  const { validity } = event.currentTarget;
+  if (validity.tooShort) {
+    const min = getErrorMessagePayload(usernameSchema, "tooShort"); // 3
+    event.currentTarget.setCustomValidity(`Must be at least ${min} characters.`);
+  }
+}
 ```
 
 ## License
