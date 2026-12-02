@@ -9,4 +9,11 @@ describe("determineInputType", () => {
     expect(determineInputType(z.url())).toBe("url");
     expect(determineInputType(z.number())).toBe("number");
   });
+
+  it("should unwrap optional and nullable schemas", () => {
+    expect(determineInputType(z.string().optional())).toBe("text");
+    expect(determineInputType(z.email().optional())).toBe("email");
+    expect(determineInputType(z.url().nullable())).toBe("url");
+    expect(determineInputType(z.number().optional())).toBe("number");
+  });
 });

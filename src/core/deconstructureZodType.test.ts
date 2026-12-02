@@ -78,4 +78,19 @@ describe("deconstructureZodType", () => {
       max: 6,
     });
   });
+
+  it("should return the string format", () => {
+    expect(deconstructureZodType(z.email())).toEqual({
+      type: "string",
+      isOptional: false,
+      isNullable: false,
+      format: "email",
+    });
+    expect(deconstructureZodType(z.iso.datetime().optional())).toEqual({
+      type: "string",
+      isOptional: true,
+      isNullable: false,
+      format: "datetime",
+    });
+  });
 });

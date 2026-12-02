@@ -1,9 +1,10 @@
-import type { $ZodCheckGreaterThanDef, $ZodCheckLengthEqualsDef, $ZodCheckLessThanDef, $ZodCheckMaxLengthDef, $ZodCheckMinLengthDef, $ZodType } from "zod/v4/core";
+import type { $ZodCheckGreaterThanDef, $ZodCheckLengthEqualsDef, $ZodCheckLessThanDef, $ZodCheckMaxLengthDef, $ZodCheckMinLengthDef, $ZodStringDef, $ZodType } from "zod/v4/core";
 
 type ZodSchemaInformation = {
   type: string,
   isOptional: boolean,
   isNullable: boolean,
+  format?: string,
   min?: number,
   max?: number,
 };
@@ -68,8 +69,10 @@ export function deconstructureZodType(schema: $ZodType, info?: Omit<ZodSchemaInf
       /* v8 ignore next */
       throw new Error("The provided Zod schema is of type 'nullable', but it does not have an 'unwrap' method.");
     }
-    case "string":
-      return { type: "string", isOptional, isNullable, min, max };
+    case "string": {
+      const { format } = schema._zod.def as $ZodStringDef & { format?: string };
+      return { type: "string", isOptional, isNullable, format, min, max };
+    }
     case "number":
       return { type: "number", isOptional, isNullable, min, max };
     case "boolean":

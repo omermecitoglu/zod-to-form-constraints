@@ -1,10 +1,11 @@
+import { deconstructureZodType } from "./deconstructureZodType";
 import type { ComponentProps } from "react";
-import type { $ZodEmailDef, $ZodStringDef, $ZodType, $ZodURLDef } from "zod/v4/core";
+import type { $ZodType } from "zod/v4/core";
 
 export function determineInputType(schema: $ZodType): ComponentProps<"input">["type"] {
-  switch (schema._zod.def.type) {
+  const { type: schemaType, format } = deconstructureZodType(schema);
+  switch (schemaType) {
     case "string": {
-      const { format } = schema._zod.def as $ZodEmailDef | $ZodURLDef | ($ZodStringDef & { format?: string });
       if (format === "email") return "email";
       if (format === "url") return "url";
       return "text";
