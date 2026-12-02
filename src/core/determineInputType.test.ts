@@ -8,6 +8,7 @@ describe("determineInputType", () => {
     expect(determineInputType(z.email())).toBe("email");
     expect(determineInputType(z.url())).toBe("url");
     expect(determineInputType(z.number())).toBe("number");
+    expect(determineInputType(z.boolean())).toBeUndefined();
   });
 
   it("should unwrap optional and nullable schemas", () => {
