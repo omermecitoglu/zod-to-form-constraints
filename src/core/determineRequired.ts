@@ -3,8 +3,11 @@ import type { ComponentProps } from "react";
 import type { $ZodType } from "zod/v4/core";
 
 export function determineRequired(schema: $ZodType): ComponentProps<"input">["required"] {
-  const { type: schemaType, min, isOptional } = deconstructureZodType(schema);
+  const { type: schemaType, format, min, isOptional, isNullable } = deconstructureZodType(schema);
   if (schemaType === "string") {
+    if (format) {
+      return !isOptional && !isNullable;
+    }
     if (typeof min !== "undefined") {
       return min > 0;
     }
